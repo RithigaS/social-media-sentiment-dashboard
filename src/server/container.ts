@@ -1,0 +1,32 @@
+import { PostRepository } from "@/server/repositories/PostRepository";
+import { PostController } from "@/server/controllers/PostController";
+import { SentimentController } from "@/server/controllers/SentimentController";
+import { SentimentService } from "@/server/services/SentimentService";
+import { PostService } from "@/server/services/PostService";
+import { AuthController } from "@/server/controllers/AuthController";
+import { AuthService } from "@/server/services/AuthService";
+import { UserRepository } from "@/server/repositories/UserRepository";
+import { AdminService } from "@/server/services/AdminService";
+import { AdminController } from "@/server/controllers/AdminController";
+import { AlertService } from "@/server/services/AlertService";
+import { ReportService } from "@/server/services/ReportService";
+import { ReportController } from "@/server/controllers/ReportController";
+import { YouTubeService } from "@/server/services/YouTubeService";
+import { YouTubeController } from "@/server/controllers/YouTubeController";
+
+const sentimentService = new SentimentService();
+const postRepository = new PostRepository();
+const postService = new PostService(postRepository, sentimentService);
+const userRepository = new UserRepository();
+const authService = new AuthService(userRepository);
+const adminService = new AdminService(postRepository, userRepository);
+const alertService = new AlertService(postRepository);
+const reportService = new ReportService(postService);
+const youTubeService = new YouTubeService(sentimentService, postService);
+
+export const sentimentController = new SentimentController(sentimentService);
+export const postController = new PostController(postService, alertService);
+export const authController = new AuthController(authService);
+export const adminController = new AdminController(adminService);
+export const reportController = new ReportController(reportService);
+export const youTubeController = new YouTubeController(youTubeService);

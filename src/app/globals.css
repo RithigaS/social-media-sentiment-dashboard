@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  @apply text-slate-900 antialiased;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.15), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(20, 184, 166, 0.14), transparent 26%),
+    linear-gradient(to bottom, #f4fcf8, #ffffff 40%, #f8fafc 100%);
+}
+
+.page-shell {
+  @apply min-h-screen;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), sans-serif;
+}
