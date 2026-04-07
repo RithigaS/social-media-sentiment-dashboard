@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -12,6 +12,11 @@ export default function SignupPage() {
   const [adminInviteCode, setAdminInviteCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -126,10 +131,10 @@ export default function SignupPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !hydrated}
               className="w-full rounded-xl bg-slate-900 px-3 py-2.5 font-medium text-white transition hover:bg-slate-800 disabled:opacity-70"
             >
-              {loading ? "Creating account..." : "Create account"}
+              {!hydrated ? "Loading..." : loading ? "Creating account..." : "Create account"}
             </button>
           </form>
 
